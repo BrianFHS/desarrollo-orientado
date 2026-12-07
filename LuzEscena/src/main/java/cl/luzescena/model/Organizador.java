@@ -6,9 +6,12 @@ public class Organizador {
     private String correo;
 
     public Organizador(String codigo, String nombre, String correo) {
+        if (codigo == null || !codigo.matches("ENT-\\d{4}")){
+            throw new IllegalArgumentException("El código debe tener formato ENT-000*");
+        }
         this.codigo = codigo;
-        this.nombre = nombre;
-        this.correo = correo;
+        setNombre(nombre);
+        setCorreo(correo);
     }
 
     public String getCodigo() {
@@ -20,7 +23,10 @@ public class Organizador {
     }
 
     public void setNombre(String nombre) {
-        this.nombre = nombre;
+        if (nombre == null || nombre.isBlank()){
+            throw new IllegalArgumentException("El nombre del organizador es obligatorio");
+        }
+        this.nombre = nombre.trim();
     }
 
     public String getCorreo() {
@@ -28,6 +34,14 @@ public class Organizador {
     }
 
     public void setCorreo(String correo) {
+        if (correo == null || correo.isBlank()){
+            throw new IllegalArgumentException("El correo del organizador es obligatorio");
+        }
+        correo = correo.trim();
+
+        if (!correo.contains("@") || !correo.contains(".")){
+            throw new IllegalArgumentException("El correo debe contener @ y un punto");
+        }
         this.correo = correo;
     }
 }
