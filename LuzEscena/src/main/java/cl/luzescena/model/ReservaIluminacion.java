@@ -22,10 +22,10 @@ public abstract class ReservaIluminacion implements Resumible{
         }
 
         this.codigo = codigo;
+        this.estado = ESTADO_PENDIENTE;
         setDescripcion(descripcion);
         setCantidadJornadas(cantidadJornadas);
         setOrganizador(organizador);
-        this.estado = ESTADO_PENDIENTE;
     }
 
     public String getCodigo() {
@@ -37,6 +37,7 @@ public abstract class ReservaIluminacion implements Resumible{
     }
 
     public void setDescripcion(String descripcion) {
+        validarEdicion();
         if (descripcion == null || descripcion.isBlank()){
             throw new IllegalArgumentException(
                     "La descripcion es obligatoria"
@@ -50,6 +51,7 @@ public abstract class ReservaIluminacion implements Resumible{
     }
 
     public void setCantidadJornadas(int cantidadJornadas) {
+        validarEdicion();
         if (cantidadJornadas < 1 || cantidadJornadas > 100){
             throw new IllegalArgumentException(
                     "La cantidad de jornadas debe estar entre 1 y 100"
@@ -67,12 +69,36 @@ public abstract class ReservaIluminacion implements Resumible{
     }
 
     public void setOrganizador(Organizador organizador) {
+        validarEdicion();
         if (organizador == null){
             throw new IllegalArgumentException(
                     "El organizador es obligatoria"
             );
         }
         this.organizador = organizador;
+    }
+
+    public void avanzarEstado(){
+        if (estado.equals(ESTADO_PENDIENTE)){
+            estado = ESTADO_PROCESO;
+        }else if (estado.equals(ESTADO_PROCESO)){
+            estado = ESTADO_FINALIZADO;
+        }else{
+            throw new IllegalArgumentException(
+                    "La reserva ya se encuentra finalizada"
+            );
+        }
+    }
+
+    public boolean estadoFinalizado(){
+        return estado.equals(ESTADO_FINALIZADO);
+    }
+
+    protected void validarEdicion(){
+        if(estadoFinalizado()){
+            throw new IllegalArgumentException(
+                    "La reserva finalizada no puede modificarse");
+        }
     }
 
     public abstract double calcularValor();
