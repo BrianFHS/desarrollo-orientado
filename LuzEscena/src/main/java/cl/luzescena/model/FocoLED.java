@@ -22,6 +22,7 @@ public class FocoLED extends ReservaIluminacion{
     }
 
     public void setPotenciaWatts(int potenciaWatts) {
+        validarEdicion();
         if (potenciaWatts < 1 || potenciaWatts > 500) {
             throw new IllegalArgumentException(
                     "La potencia debe ser entre 1 y 500 watts"
@@ -35,6 +36,7 @@ public class FocoLED extends ReservaIluminacion{
     }
 
     public void setMontaje(String montaje) {
+        validarEdicion();
         if (montaje == null || (!montaje.equalsIgnoreCase("Básico") &&
                 !montaje.equalsIgnoreCase("Reforzado"))) {
 

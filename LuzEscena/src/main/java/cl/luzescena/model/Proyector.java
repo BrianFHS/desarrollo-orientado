@@ -23,6 +23,7 @@ public class Proyector extends ReservaIluminacion{
     }
 
     public void setResolucion(String resolucion) {
+        validarEdicion();
         if (resolucion == null || (!resolucion.equalsIgnoreCase("HD") && !resolucion.equalsIgnoreCase("Full HD"))) {
 
             throw new IllegalArgumentException("La resolución debe ser HD o Full HD");
@@ -35,6 +36,7 @@ public class Proyector extends ReservaIluminacion{
     }
 
     public void setSoporte(String soporte) {
+        validarEdicion();
         if (soporte == null || (!soporte.equalsIgnoreCase("Mesa") && !soporte.equalsIgnoreCase("Tripode"))) {
 
             throw new IllegalArgumentException("El soporte debe ser una Mesa o Tripode");
