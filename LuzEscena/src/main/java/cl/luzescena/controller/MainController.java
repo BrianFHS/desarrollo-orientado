@@ -48,7 +48,7 @@ public class MainController {
     @FXML
     private void abrirFormulario(){
         try{
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/formulario_reserva.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/form-reserva-view.fxml"));
 
             Stage ventana = new Stage();
             ventana.setTitle("Nueva reserva");

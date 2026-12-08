@@ -79,7 +79,8 @@
                 text="Guardar"/>
 
         <Button fx:id="btnCancelar"
-                text="Cancelar"/>
+                text="Cancelar"
+                onAction="#cancelar"/>
     </HBox>
 
     <Label fx:id="lblMensaje"/>

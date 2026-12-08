@@ -3,6 +3,8 @@ package cl.luzescena.controller;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Button;
+import javafx.stage.Stage;
 
 public class FormularioReservaController {
 
@@ -21,10 +23,13 @@ public class FormularioReservaController {
     @FXML
     private ComboBox<String> cmbSoporte;
 
+   @FXML
+   private Button btnCancelar;
+
     @FXML
     public void initialize(){
         cmbTipo.getItems().addAll(
-            "FocoLed", "Proyector");
+            "FocoLED", "Proyector");
 
         cmbMontaje.getItems().addAll(
                 "Básico", "Reforzado");
@@ -45,13 +50,19 @@ public class FormularioReservaController {
     }
 
     private void actualizarCampos(){
-        boolean isFoco = "FocoLed".equals(cmbTipo.getValue());
+        boolean isFoco = "FocoLED".equals(cmbTipo.getValue());
 
         txtPotencia.setDisable(!isFoco);
         cmbMontaje.setDisable(!isFoco);
 
         cmbResolucion.setDisable(isFoco);
         cmbSoporte.setDisable(isFoco);
+    }
+
+    @FXML
+    private void cancelar(){
+        Stage ventana = (Stage) btnCancelar.getScene().getWindow();
+        ventana.close();
     }
 
 }
