@@ -1,0 +1,28 @@
+.root {
+    -fx-font-family: Arial;
+    -fx-background-color: #f4f6f8;
+    -fx-padding: 20px;
+}
+
+.label {
+    -fx-text-fill: #1f2937;
+}
+
+.text-field {
+    -fx-pref-height: 36px;
+}
+
+.table-view {
+    -fx-background-color: white;
+}
+
+.button {
+    -fx-background-color: #1d4ed8;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+    -fx-padding: 8px 14px;
+}
+
+.button:hover {
+    -fx-background-color: #1e40af;
+}

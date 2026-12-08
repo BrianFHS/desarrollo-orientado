@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="cl.luzescena.controller.FormularioReservaController"
+      stylesheets="@../css/style.css"
+      spacing="8.0"
+      prefWidth="500.0"
+      prefHeight="750.0">
+
+    <Label text="Formulario de reserva"/>
+
+    <Label text="Código"/>
+    <TextField fx:id="txtCodigo"
+               promptText="LUZ-000*"/>
+
+    <Label text="Descripción"/>
+    <TextField fx:id="txtDescripcion"
+               promptText="Descripción de la solicitud"/>
+
+    <Label text="Cantidad de jornadas"/>
+    <TextField fx:id="txtJornadas"
+               promptText="1 a 100"/>
+
+    <Label text="Tipo de reserva"/>
+    <ComboBox fx:id="cmbTipo"
+              prefWidth="500.0"/>
+
+    <Separator/>
+
+    <Label text="Organizador existente"/>
+    <ComboBox fx:id="cmbOrganizador"
+              prefWidth="500.0"/>
+
+    <Label text="Datos de un nuevo organizador"/>
+
+    <Label text="Código del organizador"/>
+    <TextField fx:id="txtCodigoOrganizador"
+               promptText="ENT-0001"/>
+
+    <Label text="Nombre del organizador"/>
+    <TextField fx:id="txtNombreOrganizador"/>
+
+    <Label text="Correo del organizador"/>
+    <TextField fx:id="txtCorreoOrganizador"/>
+
+    <Separator/>
+
+    <Label text="Datos de FocoLED"/>
+
+    <Label text="Potencia en watts"/>
+    <TextField fx:id="txtPotencia"
+               promptText="1 a 500"/>
+
+    <Label text="Montaje"/>
+    <ComboBox fx:id="cmbMontaje"
+              prefWidth="500.0"/>
+
+    <Label text="Datos de Proyector"/>
+
+    <Label text="Resolución"/>
+    <ComboBox fx:id="cmbResolucion"
+              prefWidth="500.0"/>
+
+    <Label text="Soporte"/>
+    <ComboBox fx:id="cmbSoporte"
+              prefWidth="500.0"/>
+
+    <HBox spacing="10.0">
+        <Button fx:id="btnGuardar"
+                text="Guardar"/>
+
+        <Button fx:id="btnCancelar"
+                text="Cancelar"/>
+    </HBox>
+
+    <Label fx:id="lblMensaje"/>
+
+</VBox>

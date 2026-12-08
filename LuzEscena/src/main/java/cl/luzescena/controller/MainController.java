@@ -11,6 +11,13 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class MainController {
 
@@ -37,6 +44,25 @@ public class MainController {
 
     @FXML
     private Label lblEstado;
+
+    @FXML
+    private void abrirFormulario(){
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/formulario_reserva.fxml"));
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Nueva reserva");
+            ventana.setScene(new Scene(loader.load()));
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.showAndWait();
+
+        } catch(IOException error){
+            lblEstado.setText("Error al abrir formulario");
+
+            new Alert(Alert.AlertType.ERROR, error.getMessage()).showAndWait();
+        }
+
+    }
 
     private final ObservableList<ReservaIluminacion> datos = FXCollections.observableArrayList();
 
