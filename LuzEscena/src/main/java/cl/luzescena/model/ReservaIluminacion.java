@@ -17,7 +17,7 @@ public abstract class ReservaIluminacion implements Resumible{
     ) {
         if(codigo == null || !codigo.matches("LUZ-\\d{4}")){
             throw new IllegalArgumentException(
-                    "El código debe tener formato LUZ-000*"
+                    "El código debe tener formato LUZ-0001"
             );
         }
 

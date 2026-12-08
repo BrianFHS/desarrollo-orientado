@@ -7,7 +7,7 @@ public class Organizador {
 
     public Organizador(String codigo, String nombre, String correo) {
         if (codigo == null || !codigo.matches("ENT-\\d{4}")){
-            throw new IllegalArgumentException("El código debe tener formato ENT-000*");
+            throw new IllegalArgumentException("El código debe tener formato ENT-0001");
         }
         this.codigo = codigo;
         setNombre(nombre);
@@ -43,5 +43,10 @@ public class Organizador {
             throw new IllegalArgumentException("El correo debe contener @ y un punto");
         }
         this.correo = correo;
+    }
+
+    @Override
+    public String toString() {
+        return codigo + " - " + nombre;
     }
 }

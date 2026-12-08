@@ -20,7 +20,8 @@
         <VBox spacing="10.0">
             <Label text="LuzEscena - Gestión de iluminación"/>
             <TextField fx:id="txtBuscar"
-                       promptText="Buscar por código u organizador"/>
+                       promptText="Buscar por código u organizador"
+                       onKeyReleased="#buscar"/>
         </VBox>
     </top>
 
@@ -58,13 +59,16 @@
                         onAction="#abrirFormulario"/>
 
                 <Button fx:id="btnEditar"
-                        text="Editar"/>
+                        text="Editar"
+                        onAction="#editar"/>
 
                 <Button fx:id="btnEliminar"
-                        text="Eliminar"/>
+                        text="Eliminar"
+                        onAction="#eliminar"/>
 
                 <Button fx:id="btnAvanzar"
-                        text="Avanzar estado"/>
+                        text="Avanzar estado"
+                        onAction="#avanzarEstado"/>
             </HBox>
 
             <Label fx:id="lblEstado"
